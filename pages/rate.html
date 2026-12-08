@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="#0a101e" name="theme-color" />
+    <title>Оценить фильм — ТВОЕ КИНО</title>
+    <link href="../css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-logo" role="img" aria-label="Логотип ТВОЕ КИНО"></span>
+        <span> ТВОЕ КИНО </span>
+      </a>
+      <nav class="main-nav">
+        <a data-page="home" href="index.html"> Главная </a>
+        <a data-page="catalog" href="catalog.html"> Каталог </a>
+        <a data-page="mood" href="mood.html"> Подборки </a>
+        <a data-page="collection" href="collection.html"> Моя коллекция </a>
+              <a class="form-nav-link" href="rate.html">Оценить фильм</a>
+        <a class="form-nav-link" href="suggest.html">Предложить фильм</a>
+</nav>
+      <div class="header-actions">
+        <a aria-label="Поиск" class="icon-link" href="search.html">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.5"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+        </a>
+        <a aria-label="Избранное" class="icon-link"
+          href="collection.html?tab=%D0%98%D0%B7%D0%B1%D1%80%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5">
+          <svg viewBox="0 0 24 24">
+            <path d="M6.5 4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5V21L12 17.2 6.5 21z"></path>
+          </svg>
+        </a>
+      </div>
+    </header>
+    <main class="feedback-page">
+      <section class="feedback-heading">
+        <div class="eyebrow">ТВОЕ МНЕНИЕ ВАЖНО</div>
+        <h1>Оценить фильм</h1>
+        <p>Поделись впечатлением о просмотренном фильме или сериале.</p>
+      </section>
+      <section class="feedback-card">
+        <form class="feedback-form" id="rating-form">
+          <label for="rating-title">Название фильма или сериала</label>
+          <input id="rating-title" name="title" type="text"
+            placeholder="Например, Интерстеллар" required />
+          <label for="rating-value">Твоя оценка</label>
+          <select id="rating-value" name="rating" required>
+            <option value="">Выбери оценку</option>
+            <option value="10">10 — Великолепно</option>
+            <option value="9">9 — Отлично</option>
+            <option value="8">8 — Очень хорошо</option>
+            <option value="7">7 — Хорошо</option>
+            <option value="6">6 — Неплохо</option>
+            <option value="5">5 — Средне</option>
+            <option value="4">4 — Ниже среднего</option>
+            <option value="3">3 — Плохо</option>
+            <option value="2">2 — Очень плохо</option>
+            <option value="1">1 — Не понравилось</option>
+          </select>
+          <label for="rating-comment">Комментарий</label>
+          <textarea id="rating-comment" name="comment"
+            placeholder="Расскажи о своих впечатлениях"></textarea>
+          <button class="btn" type="submit">Отправить оценку <span>→</span></button>
+          <p class="feedback-result" id="rating-result" aria-live="polite"></p>
+        </form>
+      </section>
+      <nav class="feedback-footer-links" aria-label="Другие формы">
+        <a href="suggest.html">Предложить фильм</a>
+        <a href="index.html">Вернуться на главную</a>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      «ТВОЕ КИНО» — пространство для поиска фильмов и сериалов по настроению и
+      атмосфере.
+    </footer>
+    <script>
+      document.getElementById("rating-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const title = document.getElementById("rating-title").value.trim();
+        const rating = document.getElementById("rating-value").value;
+        document.getElementById("rating-result").textContent =
+          "Спасибо! Оценка «" + title + "» — " + rating + "/10. (Демонстрационный режим)";
+        this.reset();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="#0a101e" name="theme-color" />
+    <title>Предложить фильм — ТВОЕ КИНО</title>
+    <link href="../css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-logo" role="img" aria-label="Логотип ТВОЕ КИНО"></span>
+        <span> ТВОЕ КИНО </span>
+      </a>
+      <nav class="main-nav">
+        <a data-page="home" href="index.html"> Главная </a>
+        <a data-page="catalog" href="catalog.html"> Каталог </a>
+        <a data-page="mood" href="mood.html"> Подборки </a>
+        <a data-page="collection" href="collection.html"> Моя коллекция </a>
+              <a class="form-nav-link" href="rate.html">Оценить фильм</a>
+        <a class="form-nav-link" href="suggest.html">Предложить фильм</a>
+</nav>
+      <div class="header-actions">
+        <a aria-label="Поиск" class="icon-link" href="search.html">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.5"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+        </a>
+        <a aria-label="Избранное" class="icon-link"
+          href="collection.html?tab=%D0%98%D0%B7%D0%B1%D1%80%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5">
+          <svg viewBox="0 0 24 24">
+            <path d="M6.5 4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5V21L12 17.2 6.5 21z"></path>
+          </svg>
+        </a>
+      </div>
+    </header>
+    <main class="feedback-page">
+      <section class="feedback-heading">
+        <div class="eyebrow">ПОПОЛНЯЕМ КИНОТЕКУ ВМЕСТЕ</div>
+        <h1>Предложить фильм</h1>
+        <p>Не нашёл произведение в каталоге? Предложи его для добавления на сайт.</p>
+      </section>
+      <section class="feedback-card">
+        <form class="feedback-form" id="suggestion-form">
+          <label for="suggestion-title">Название фильма или сериала</label>
+          <input id="suggestion-title" name="title" type="text"
+            placeholder="Название произведения" required />
+          <label for="suggestion-year">Год выпуска</label>
+          <input id="suggestion-year" name="year" type="number"
+            min="1895" max="2026" placeholder="Например, 2024" required />
+          <label for="suggestion-link">Ссылка на страницу произведения</label>
+          <input id="suggestion-link" name="link" type="url"
+            placeholder="https://..." />
+          <label for="suggestion-reason">Почему стоит добавить?</label>
+          <textarea id="suggestion-reason" name="reason"
+            placeholder="Напиши пару слов о своём предложении"></textarea>
+          <button class="btn" type="submit">Отправить предложение <span>→</span></button>
+          <p class="feedback-result" id="suggestion-result" aria-live="polite"></p>
+        </form>
+      </section>
+      <nav class="feedback-footer-links" aria-label="Другие формы">
+        <a href="rate.html">Оценить фильм</a>
+        <a href="index.html">Вернуться на главную</a>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      «ТВОЕ КИНО» — пространство для поиска фильмов и сериалов по настроению и
+      атмосфере.
+    </footer>
+    <script>
+      document.getElementById("suggestion-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const title = document.getElementById("suggestion-title").value.trim();
+        document.getElementById("suggestion-result").textContent =
+          "Спасибо! Предложение «" + title + "» принято. (Демонстрационный режим)";
+        this.reset();
+      });
+    </script>
+  </body>
+</html>

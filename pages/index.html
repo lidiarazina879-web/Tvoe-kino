@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="#0a101e" name="theme-color" />
+    <title>ТВОЕ КИНО</title>
+    <link href="../css/style.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-logo" role="img" aria-label="Логотип ТВОЕ КИНО"></span>
+        <span> ТВОЕ КИНО </span>
+      </a>
+      <nav class="main-nav">
+        <a data-page="home" href="index.html"> Главная </a>
+        <a data-page="catalog" href="catalog.html"> Каталог </a>
+        <a data-page="mood" href="mood.html"> Подборки </a>
+        <a data-page="collection" href="collection.html"> Моя коллекция </a>
+              <a class="form-nav-link" href="rate.html">Оценить фильм</a>
+        <a class="form-nav-link" href="suggest.html">Предложить фильм</a>
+</nav>
+      <div class="header-actions">
+        <a aria-label="Поиск" class="icon-link" href="search.html">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.5"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+        </a>
+        <a
+          aria-label="Избранное"
+          class="icon-link"
+          href="collection.html?tab=%D0%98%D0%B7%D0%B1%D1%80%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5"
+        >
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M6.5 4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5V21L12 17.2 6.5 21z"
+            ></path>
+          </svg>
+        </a>
+      </div>
+    </header>
+    <main class="page">
+      <section class="hero">
+        <!--Главный блок с приветсвенным текстом и каруселью-->
+        <div class="hero-copy">
+          <div class="eyebrow">КИНО ПО ТВОЕМУ НАСТРОЕНИЮ</div>
+          <h1>
+            Истории, которые
+            <br />
+            попадают в настроение
+          </h1>
+          <p>
+            Не знаешь, что посмотреть? Выбери настроение, а «ТВОЕ КИНО» поможет
+            найти фильм или сериал для твоего вечера.
+          </p>
+          <a class="btn" href="mood.html">
+            Подобрать по настроению
+            <span> → </span>
+          </a>
+        </div>
+        <div aria-label="Популярные фильмы" class="hero-carousel">
+          <!--Блок с каруселью-->
+          <div class="hero-posters" id="hero-posters">
+            <a class="hero-slide active" data-slide="0" href="detail.html?id=7">
+              <img alt="Айда!" src="../images/ayda.webp" />
+            </a>
+            <a class="hero-slide side-right" data-slide="1" href="detail.html?id=8">
+              <img alt="Голодные игры: Рассвет жатвы" src="../images/hunger-games.webp" />
+            </a>
+            <a class="hero-slide side-left" data-slide="2" href="detail.html?id=10">
+              <img alt="Тяжёлый люкс" src="../images/heavy-luxury.webp" />
+            </a>
+            <a class="hero-slide" data-slide="3" href="detail.html?id=9">
+              <img alt="Тайный город" src="../images/secret-city.webp" />
+            </a>
+            <a class="hero-slide" data-slide="4" href="detail.html?id=11">
+              <img alt="Увидеть всё" src="../images/see-everything.webp" />
+            </a>
+          </div>
+          <div class="carousel-controls">
+            <button
+              aria-label="Предыдущие обложки"
+              class="carousel-arrow"
+              id="hero-prev"
+              type="button"
+            >
+              ‹
+            </button>
+            <div aria-label="Выбрать слайд" class="carousel-dots" id="hero-dots">
+              <button aria-label="Слайд 1" class="active" data-dot="0" type="button"></button>
+              <button aria-label="Слайд 2" data-dot="1" type="button"></button>
+              <button aria-label="Слайд 3" data-dot="2" type="button"></button>
+              <button aria-label="Слайд 4" data-dot="3" type="button"></button>
+              <button aria-label="Слайд 5" data-dot="4" type="button"></button>
+            </div>
+            <button
+              aria-label="Следующие обложки"
+              class="carousel-arrow"
+              id="hero-next"
+              type="button"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-heading">
+          <h2>Популярное сейчас</h2>
+          <a class="text-link" href="catalog.html"> Весь каталог → </a>
+        </div>
+        <div class="movie-grid" id="popular-grid"></div>
+      </section>
+      <section class="section">
+        <div class="section-heading">
+          <h2>Подборки по настроению</h2>
+          <a class="text-link" href="mood.html"> Все подборки → </a>
+        </div>
+        <div class="mood-tiles home-mood-tiles">
+          <a class="mood-tile lavender" href="mood.html?mood=%D0%94%D0%BB%D1%8F%20%D1%80%D0%B0%D0%B7%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9">
+            <span class="mood-tile-copy"><strong>Для размышлений</strong><small>Идеи и неоднозначные решения</small></span>
+            <span class="mood-tile-arrow">→</span>
+          </a>
+          <a class="mood-tile peach" href="mood.html?mood=%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D1%87%D0%BD%D1%8B%D0%B5">
+            <span class="mood-tile-copy"><strong>Динамичные</strong><small>Приключения и быстрый темп</small></span>
+            <span class="mood-tile-arrow">→</span>
+          </a>
+          <a class="mood-tile pink" href="mood.html?mood=%D0%90%D1%82%D0%BC%D0%BE%D1%81%D1%84%D0%B5%D1%80%D0%BD%D1%8B%D0%B5">
+            <span class="mood-tile-copy"><strong>Атмосферные</strong><small>Погружение в мир истории</small></span>
+            <span class="mood-tile-arrow">→</span>
+          </a>
+          <a class="mood-tile mint" href="mood.html?mood=%D0%9B%D1%91%D0%B3%D0%BA%D0%B8%D0%B5">
+            <span class="mood-tile-copy"><strong>Лёгкие</strong><small>Для отдыха и хорошего настроения</small></span>
+            <span class="mood-tile-arrow">→</span>
+          </a>
+          <a class="mood-tile lavender" href="mood.html?mood=%D0%A3%D1%8E%D1%82%D0%BD%D1%8B%D0%B5">
+            <span class="mood-tile-copy"><strong>Уютные</strong><small>Тёплые истории</small></span>
+            <span class="mood-tile-arrow">→</span>
+          </a>
+          <a class="mood-tile peach" href="mood.html?mood=%D0%A1%20%D1%8E%D0%BC%D0%BE%D1%80%D0%BE%D0%BC">
+            <span class="mood-tile-copy"><strong>С юмором</strong><small>Комедии и ирония</small></span>
+            <span class="mood-tile-arrow">→</span>
+          </a>
+          <a class="mood-tile pink" href="mood.html?mood=%D0%97%D0%B0%D0%B3%D0%B0%D0%B4%D0%BE%D1%87%D0%BD%D1%8B%D0%B5">
+            <span class="mood-tile-copy"><strong>Загадочные</strong><small>Тайны и расследования</small></span>
+            <span class="mood-tile-arrow">→</span>
+          </a>
+          <a class="mood-tile mint" href="mood.html?mood=%D0%92%D0%B4%D0%BE%D1%85%D0%BD%D0%BE%D0%B2%D0%BB%D1%8F%D1%8E%D1%89%D0%B8%D0%B5">
+            <span class="mood-tile-copy"><strong>Вдохновляющие</strong><small>Истории о пути к цели</small></span>
+            <span class="mood-tile-arrow">→</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section mobile-extra-section">
+        <div class="mobile-extra-card">
+          <div class="mobile-extra-eyebrow">НЕ ЗНАЕШЬ, ЧТО ВЫБРАТЬ?</div>
+          <h2>Вечер начинается<br />с хорошей истории</h2>
+          <p>Собрали фильмы для любого настроения</p>
+          <a class="btn secondary" href="mood.html">Открыть подборки <span>→</span></a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      «ТВОЕ КИНО» — пространство для поиска фильмов и сериалов по настроению и
+      атмосфере.
+      <div class="feedback-footer-links">
+        <a href="rate.html">Оценить фильм</a>
+        <a href="suggest.html">Предложить фильм</a>
+      </div>
+    </footer>
+    <script src="../js/data.js"></script>
+    <script src="../js/carousel.js"></script>
+    <script>
+      document.querySelectorAll("[data-page]").forEach((a) => {
+        if (a.dataset.page === "home") a.classList.add("active");
+      });
+    </script>
+  
+    <nav class="mobile-bottom-nav" aria-label="Мобильная навигация">
+      <a href="index.html" data-mobile-nav="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z" /></svg>
+        <span>Главная</span>
+      </a>
+      <a href="catalog.html" data-mobile-nav="catalog.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Каталог</span>
+      </a>
+      <a href="mood.html" data-mobile-nav="mood.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.3-8.8 11.2-8.8 11.2S3.2 14.1 3.2 8.8A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z" /></svg>
+        <span>Подборки</span>
+      </a>
+      <a href="collection.html" data-mobile-nav="collection.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-4-7 4z" /></svg>
+        <span>Коллекция</span>
+      </a>
+    </nav>
+    <script>
+      const currentPage = location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('[data-mobile-nav]').forEach((item) => {
+        if (item.dataset.mobileNav === currentPage) item.classList.add('active');
+      });
+    </script>
+  </body>
+</html>
